@@ -1751,7 +1751,7 @@ $("proRestore").onclick=async()=>{ const p=await RB.restorePurchases(); toast(p=
 window.addEventListener("rb-quota",e=>openPro((e.detail&&e.detail.message)||"Você usou o limite grátis de hoje."));
 $("gGoogle").onclick=()=>RB.signInGoogle();
 $("gEmailGo").onclick=async()=>{ const em=$("gEmail").value.trim(); if(!/^\S+@\S+\.\S+$/.test(em)){ $("gMsg").textContent="Digite um e-mail válido."; return; } try{ await RB.signInEmail(em); $("gMsg").textContent="Pronto! Abra o link que enviamos para "+em+" neste aparelho."; }catch(err){ const m=String(err&&err.message||err); $("gMsg").textContent=/rate limit|security purposes|seconds/i.test(m)?"Muitos pedidos de link em pouco tempo. Espere alguns minutos e tente de novo.":("Não consegui enviar o link: "+m); } };
-RB.ready.then(()=>{ if(!RB.sb){ $("gate").hidden=false; $("gMsg").textContent="Não consegui conectar ao servidor. Verifique a internet."; return; } const lc=$("loginChip"); lc.hidden=!!RB.user; lc.onclick=()=>openLogin(); const mb=$("meBtn"); mb.hidden=!RB.user; mb.onclick=()=>openSettings("conta"); });
+RB.ready.then(()=>{ if(!RB.sb){ $("loginChip").hidden=false; $("loginChip").onclick=()=>openLogin("Sem conexão com o servidor agora. Tente de novo quando a internet voltar."); toast("Sem internet: a Bíblia e o que já foi aberto continuam funcionando"); return; } const lc=$("loginChip"); lc.hidden=!!RB.user; lc.onclick=()=>openLogin(); const mb=$("meBtn"); mb.hidden=!RB.user; mb.onclick=()=>openSettings("conta"); });
 $("gClose").onclick=()=>{ $("gate").hidden=true; };
 RB.ready.then(()=>{ const c=$("proChip"); if(c){ c.hidden=RB.plan==="pro"||!RB.user; c.onclick=()=>openPro(); } });
 { const _pf=prefetchNext; prefetchNext=async()=>{ if(window.RB&&RB.plan==="pro") return _pf(); }; }
